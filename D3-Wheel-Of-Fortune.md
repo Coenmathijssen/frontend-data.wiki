@@ -374,8 +374,6 @@ let arc = d3.arc()
   .outerRadius(r)
 ```
 
-### Oud
-
 # Uiteindelijke code
 ```javascript
 ////////////////// SPINNING WHEEL CODE /////////////////////////
