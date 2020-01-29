@@ -80,7 +80,8 @@ Hier ging ik rectangles appenden in de groep. Deze werden wel juist geplot. Maar
     .classed('img-active', false)
 
   console.log('Rects: ', rects)
-```
+
     // Run function to transform the data point on click
   groups.on('click', (selection, data) => { tranformDataPoint(selection, data) })
+```
 </details>
