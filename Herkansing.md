@@ -12,8 +12,7 @@ Tijdens mijn beoordeling met Laurens kwamen de volgende punten naar boven, resul
 Eerst maakte ik voor alle items in de data die ik mee gaf een g aan. Vervolgens plotte ik deze groepen op de kaart. Geen idee waarom, maar ik dacht dat dit de enter() was. Het klopt dat ik bij de enter() evenveel elementen moet aanmaken als de hoeveelheid data. Maar uiteindelijk plotte ik helemaal niet deze groep, maar de rectangles die ik bij update heb benoemd.
 <details>
 <summary>Mijn eerdere enter() code</summary>
-```
- // ENTER
+```// ENTER
  let rects = selection
   .selectAll('.data-point')
   .data(newData)
@@ -32,8 +31,7 @@ Eerst maakte ik voor alle items in de data die ik mee gaf een g aan. Vervolgens 
     .on('mouseout', result => { tooltipOut(div) })
 
 let groups = d3.selectAll('.group')
-  .data(newData)
-```
+  .data(newData)```
 
 </details>
 
@@ -84,7 +82,6 @@ Hier ging ik rectangles appenden in de groep. Deze werden wel juist geplot. Maar
   console.log('Rects: ', rects)
 
     // Run function to transform the data point on click
-  groups.on('click', (selection, data) => { tranformDataPoint(selection, data) })
-```
+  groups.on('click', (selection, data) => { tranformDataPoint(selection, data) })```
 
 </details>
