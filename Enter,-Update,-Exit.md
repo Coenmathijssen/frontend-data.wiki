@@ -47,7 +47,7 @@ render(svgSecond, transformedData[3].values, div)
 ```
 
 Deze runt dus onderstaande functie (de enter en de letterlijke functie staat hier niet bij), met nieuwe data. Nu append ik dus waar nodig nieuwe rectangles, een nieuwe titel en een nieuwe foto. Als er al genoeg elementen zijn en teveel data, wordt er niet extra bijgemaakt. Dit wordt dus alleen aangemaakt bij te weinig elementen. Hoe de (mogelijk) overige elementen vervolgens worden verwijderd, zie je bij exit(). Alle elementen worden genest in de groups, zodat het makkelijk te targetten is en het ook gewoon net is om te groeperen. De nieuwe data wordt dus ook aangepast in de d.titel, d.geoLocation, d.image, etc. Zodat de elemeten corresponderen met de data die wordt meegegeven. Bij elke spin aan het wiel, verandert deze data dus.
-```javscript
+```javascript
  // UPDATE
   let groups = d3.selectAll('.group')
   .data(newData)
