@@ -33,6 +33,7 @@ Eerst maakte ik voor alle items in de data die ik mee gaf een g aan. Vervolgens 
 
 let groups = d3.selectAll('.group')
   .data(newData)
+```
 </details>
 
 #### Update()
@@ -40,6 +41,7 @@ Hier ging ik rectangles appenden in de groep. Deze werden wel juist geplot. Maar
 <details>
 <summary>Mijn eerdere update() code</summary>
  // UPDATE
+```javascript
   let groups = d3.selectAll('.group')
   .data(newData)
   
@@ -78,7 +80,7 @@ Hier ging ik rectangles appenden in de groep. Deze werden wel juist geplot. Maar
     .classed('img-active', false)
 
   console.log('Rects: ', rects)
-
+```
     // Run function to transform the data point on click
   groups.on('click', (selection, data) => { tranformDataPoint(selection, data) })
 </details>
