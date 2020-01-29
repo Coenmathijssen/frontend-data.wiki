@@ -19,7 +19,7 @@ const finalArray = array.filter(item => {
 Als het jaar dus tussen 0 en 2019 is, dan houd ik het. De rest filter ik eruit.
 
 Vervolgens zet ik het jaartal eerst even tijdelijk om naar een string. Zo kan ik de string splitten op het tweede character (de eeuw). Dan hou ik alleen het eerste gedeelte en plak ik er twee nullen achter. Dit nieuwe getal koppel ik vervolgens aan de property 'century' van het object.
-```javacript
+```javascript
 function convertToCentury (newData) {
   newData.forEach(item => {
     let string = item.year.toString()
