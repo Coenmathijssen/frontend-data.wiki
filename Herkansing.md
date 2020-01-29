@@ -306,3 +306,21 @@ function createSpinningWheel (data) {
 ```
 </details>
 
+## BONUS: Zoomen op de map
+Ook heb ik nu gefixt dat je kan inzoomen op de kaart. Dit heb ik gedaan door de D3 ingebouwde zoom en event functies te gebruiken. Ik heb een container over de map heen gegooid. Wanneer daar op gezoomd wordt, vergroot de map.
+<details>
+<summary>Zoom functie</summary>
+
+```javascript
+const zoomContainer = d3.select('.zoom-container')
+
+zoomContainer.call(zoom().on('zoom', () => {
+  svgSecond.attr('transform', event.transform)
+}))
+```
+
+</details>
+
+
+## Het meer als een geheel maken
+Wat ik eerder had, zag er niet heel aantrekkelijk uit. Het voelde bij elkaar geraapt en gehaast. Iets wat ik niet kan ontkennen. Ik heb voor mijn herkansing even wat meer mijn best gedaan met css. Het heeft nu meer een identiteit en voelt als een geheel. Ik heb ervoor gekozen om er een donkere stijling aan te geven. Daarnaast heb ik met wat simpele javascript en css een informatie scherm gemaakt. Deze kan getoond worden door op het vraagteken te klikken. Hier staat uitleg over de data en wat je moet doen. Ik denk dat dit al vrij duidelijk is op zichzelf. Maar een beetje extra informatie kan nooit kwaad.
