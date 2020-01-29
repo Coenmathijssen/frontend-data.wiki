@@ -1,9 +1,9 @@
 # Feedback
 Tijdens mijn beoordeling met Laurens kwamen de volgende punten naar boven, resulterend in mijn herkansing.
 - Mijn enter(), update(), exit() pattern is niet goed uitgevoerd. Ik append de hele tijd opnieuw elementen in een groep, waardoor het een enorm aantal wordt. Niks van de bestaande elementen wordt geüpdatet. 
-- Het ziet er allemaal vrij onaf en gehaast uit. De stijling is niet on-point en nog vrij kaal. Het zijn een beetje losse elementen op een hoop. Dit moet meer een geheel worden.
 - Wat ook een verrijking zou zijn, is als je verschillende categorieën kan kiezen. En dat de data hiermee wordt veranderd. Op dit moment is het nog maar één categorie die er hard-coded in staat.
 - Een gevolg van het hebben van één categorie is dat ook de data van de eeuwen hard-coded in het Rad van Fortuin staan. Het zou tof zijn als deze data per categorie dynamisch wordt ingeladen.
+- Het ziet er allemaal vrij onaf en gehaast uit. De stijling is niet on-point en nog vrij kaal. Het zijn een beetje losse elementen op een hoop. Dit moet meer een geheel worden.
 
 # Wat ik eerst had en wat ik nu heb
 ## Enter(), update(), exit() volledig omgegooid.
@@ -161,7 +161,7 @@ Het updaten werkt nu naar behoren. Nu maak ik geen nieuwe elementen meer aan doo
 #### Exit() 
 Ook dit werkt nu naar behoren. Het is namelijk ook heel waarschijnlijk dat er minder data wordt meegegeven dan het aantal elementen die al zijn aangemaakt. In dat geval doet enter niks. Een gedeelte van de elementen worden geüpdatet met de juiste data. Maar er zijn dan ook nog elementen die je overhoud. Deze moeten dus verwijderd worden. Dit doe je met exit. De `points` haal ik dus weg met dit patroon.
 <details>
-<summary>Mijn nieuwe update()</summary>
+<summary>Mijn nieuwe exit()</summary>
 
 ```javascript
 // EXIT
@@ -170,5 +170,139 @@ Ook dit werkt nu naar behoren. Het is namelijk ook heel waarschijnlijk dat er mi
     .remove()
 ```
 
+</details>
+
+## Detailinformatie tonen
+Het tonen van detailinformatie heb ik nu losgetrokken van D3. Dit omdat het eigenlijk helemaal niet nodig is om binnen D3 te tonen. Je kan de juiste data van het aangeklikte element gewoon doorgeven. Daarnaast kan ik het dan netjes aan de linkerkant tonen, terwijl de kaart ernaast staat. Zo is er ruimte om ook uitleg te tonen met betrekking tot het aangeklikte object. Dit is veel fijner voor de gebruiker, omdat hij er nu écht wat aan heeft en niet alleen een plaatje en titel kan bekijken. Nu kan hij ook echt wijzer worden van wat hij nou eigenlijk ziet.
+<details>
+<summary>infoAppear functie</summary>
+
+```javascript
+function infoAppear (data) {
+  let information = select('.information')
+
+  information.selectAll('h2, img, p')
+    .remove()
+
+  information
+    .append('img')
+    .attr('src', data.image)
+    .attr('class', 'img')
+
+  information
+    .append('h2')
+    .attr('class', 'title')
+    .text(data.title)
+
+  information
+    .append('p')
+    .attr('class', 'description')
+    .text(data.description)
+}
+```
+
+</details>
+Ik heb nu één div aangemaakt in de html, namelijk `.information`. Hier zet ik de data in van het object wat wordt aangeklikt. Ik haal dus eerst alle aangemaakte elementen weg. Dan voeg ik een plaatje, titel (h2) en een stuk informatie (p) toe aan de div met de juiste data. Zo kan de gebruiker hier meer over te weten komen.
+
+## Verschillende categorieën kiezen
+Ik wou voor mijn herkansing fixen dat je een categorie kan aanklikken en dat hiermee een andere query wordt ingeladen. Dit was vrij simpel om te doen. Ik heb een aantal categorieën in de html neergezet en deze een class `categoryItems` gegeven. Vervolgens heb ik een array aangemaakt met de bijbehorende `termmaster` codes op dezelfde volgorde als de elementen in de html. Vervolgens loop ik hier doorheen en run ik een functie waarbij de juiste termmaster wordt doorgegeven als parameter. Deze functie past de query aan door er de juiste termmaster in te zetten en runt vervolgens mijn plotLocations functie (opnieuw)
+<details>
+<summary>changeCategory functie</summary>
+
+```javascript
+const categoryItems = document.getElementsByClassName('category')
+const categoryArray = ['13201', '5929', '14842', '14607', '14395']
+
+for (let i = 0; i < categoryItems.length; i++) {
+  categoryItems[i].addEventListener('click', function () { changeCategory(categoryArray[i]); changeClass(i) })
+}
+
+function changeCategory (termmaster) {
+  let query = `PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX hdlh: <https://hdl.handle.net/20.500.11840/termmaster>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX gn: <http://www.geonames.org/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT * WHERE {
+     # alle subcategorieen van sieraden
+     <https://hdl.handle.net/20.500.11840/termmaster${termmaster}> skos:narrower* ?type .
+     ?type skos:prefLabel ?typeName .
+     # geef alle sieraden in Oceanie, met plaatje en lat/long van de plaats
+     ?cho dct:spatial ?place ;
+         edm:object ?type ;
+         edm:isShownBy ?imageLink .
+     ?place skos:exactMatch/wgs84:lat ?lat .
+     ?place skos:exactMatch/wgs84:long ?long .
+
+     ?place skos:exactMatch/gn:parentCountry ?land .
+     ?place skos:prefLabel ?placeName .
+     ?land gn:name ?landLabel .
+
+     ?cho dc:title ?title .
+     ?cho dc:description ?desc .
+     ?cho dct:created ?date .
+}
+GROUP BY ?type
+LIMIT 250`
+
+  plotLocations(query)
+}
+```
+
+</details>
+
+## Wheel of Fortune aanmaken met de juiste data
+Nu heb ik wel de data juist geplot in de kaart met de bijbehorende categorie, maar de wheel of fortune moet zich ook gaan aanpassen. Hiervoor moet ik eerst de data nog even juist sorteren. Ik had het al gesorteerd op eeuw. Alleen deze eeuwen stonden nog niet in de juiste volgorde. Nu is dat noodzakelijk, omdat ik anders de wheel of fortune niet goed kan maken. Hiervoor moest ik de transformedData sorteren met een simpele sort functie.
+<details>
+<summary>transformData functie</summary>
+
+```javascript
+export function transformData (data) {
+  let transformedData =  d3.nest()
+    .key(function (d) { return d.century })
+    .entries(data)
+  transformedData.forEach(century => {
+    century.amount = century.values.length
+  })
+
+  transformedData = transformedData.sort((a, b) => (a.key > b.key) ? 1 : -1)
+  return transformedData
+}
+```
+
+</details>
+
+Vervolgens moet ik deze data doorgeven. Daarom heb ik de wheel of fortune js in een functie gezet. Hier geef ik de net getransformeerde data van de juiste categorie aan mee. Deze zet ik eerst even in de juiste structuur, door het in een object te plaatsen en deze in een array te pushen. Vervolgens heb ik een array met de juiste data van een categorie! Deze kan ik weer doorgeven om mijn wheel of fortune te maken. Eerst verwijder ik de al bestaande wheel of fortune met de onjuiste data. Het spinning wheel maken heb ik al [eerder beschreven](https://github.com/Coenmathijssen/frontend-data/wiki/D3-Wheel-Of-Fortune)
+
+<details>
+<summary>transformData functie</summary>
+
+```javascript
+function createSpinningWheel (data) {
+  // Get the transformed data in the right format
+  let categories = []
+  data.forEach(century => {
+    let arrayItem = {
+      'year': century.key.toString().slice(0, -2) + 'e eeuw',
+      'value': 1,
+      run: function () { render(svgSecond, century.values, div) }
+    }
+    categories.push(arrayItem)
+  })
+
+  // Reset spinning wheel
+  d3.select('.spinning-wheel').remove()
+  d3.select('#question h1').text('')
+
+...Spinning wheel maken
+```
 </details>
 
