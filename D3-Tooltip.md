@@ -1,5 +1,5 @@
 Opzich is de tooltip niet heel moeilijk om te doen. Ik heb namelijk een perfect voorbeeld gevonden van een simpele tooltip om te gebruiken. Dit voorbeeld ziet er als volgt uit:
-```javscript
+```javascript
 .on("mouseover", function(d) {		
             div.transition()		
                 .duration(200)		
