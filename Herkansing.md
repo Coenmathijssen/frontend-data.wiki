@@ -110,7 +110,7 @@ Ik heb mijn hele enter(), update() en exit() patroon omgegooid. Wat ik eerst dee
 #### Enter()
 Nu heb ik het veel logischer gedaan. Bij de enter() maak je nieuwe elementen aan, mochten er te weinig zijn in verhouding tot de doorgegeven data. Dus als er al 100 elementen zijn aangemaakt en je geeft daarna data mee van 103 elementen, dan worden er dus 3 bijgemaakt. Eerst had ik dit niet helemaal door. Wat ik nu dus doe, is de data doorgeven en vervolgens met bij de enter() zoveel rectangles toevoegen als nodig. 
 <details>
-<summary>Mijn nieuwe update()</summary>
+<summary>Mijn nieuwe enter()</summary>
 
 ```javascript
  let points = selection
